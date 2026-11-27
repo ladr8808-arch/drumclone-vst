@@ -29,7 +29,7 @@ jobs:
           path: build/OvniDrumExtractor_artefacts/Release/VST3/
 
   mac:
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
