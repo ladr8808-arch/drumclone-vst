@@ -8,3 +8,10 @@ la hace el motor en Python (ovni_servidor.py).
 
 GitHub compila el plugin solo cada vez que subes cambios: pestaña **Actions** →
 último run → **Artifacts** → `OVNI-Drum-Extractor-Windows` o `OVNI-Drum-Extractor-Mac`.
+
+## Arrastrar al DAW (FL Studio y Ableton)
+
+Barra de abajo del plugin:
+- **AUDIO**: el sonido del pad seleccionado (con sus efectos).
+- **MIDI**: el patrón del SEQ (pad 1 = C3/36 en FL).
+- **LOOP**: el patrón ya tocado con todos los efectos (reverb, delay, filtro, master), en WAV, listo para Ableton.

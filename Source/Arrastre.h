@@ -2,8 +2,8 @@
 
 #include <juce_gui_extra/juce_gui_extra.h>
 
-// Barra de abajo del plugin: "fichas" que se arrastran a FL.
-// El motor deja en <datos>/arrastre.json el WAV del pad seleccionado y el MIDI de la parte elegida.
+// Barra de abajo del plugin: "fichas" que se arrastran al DAW (FL, Ableton...).
+// El motor deja en <datos>/arrastre.json el WAV del pad, el MIDI y el LOOP con efectos.
 class FichaArrastre : public juce::Component
 {
 public:
@@ -65,6 +65,7 @@ public:
     {
         addAndMakeVisible (pad);
         addAndMakeVisible (midi);
+        addAndMakeVisible (loop);
         startTimer (300);
     }
 
@@ -73,18 +74,20 @@ public:
         g.fillAll (juce::Colour (0xff06080c));
         g.setColour (juce::Colour (0xff8c9bb3));
         g.setFont (juce::FontOptions (12.0f));
-        g.drawText ("Arrastra a FL:", getLocalBounds().reduced (14, 0).removeFromLeft (110),
+        g.drawText ("Arrastra al DAW:", getLocalBounds().reduced (14, 0).removeFromLeft (120),
                     juce::Justification::centredLeft);
     }
 
     void resized() override
     {
         auto r = getLocalBounds().reduced (12, 7);
-        r.removeFromLeft (100);
-        auto mitad = (r.getWidth() - 10) / 2;
-        pad.setBounds (r.removeFromLeft (mitad));
+        r.removeFromLeft (112);
+        auto tercio = (r.getWidth() - 20) / 3;
+        pad.setBounds (r.removeFromLeft (tercio));
         r.removeFromLeft (10);
-        midi.setBounds (r);
+        midi.setBounds (r.removeFromLeft (tercio));
+        r.removeFromLeft (10);
+        loop.setBounds (r);
     }
 
 private:
@@ -98,10 +101,12 @@ private:
         auto j = juce::JSON::parse (f);
         pad.setArchivo (juce::File (j.getProperty ("wav", "").toString()), j.getProperty ("wav_nombre", "").toString());
         midi.setArchivo (juce::File (j.getProperty ("midi", "").toString()), j.getProperty ("midi_nombre", "").toString());
+        loop.setArchivo (juce::File (j.getProperty ("loop", "").toString()), j.getProperty ("loop_nombre", "").toString());
     }
 
     juce::File datos;
     juce::Time visto;
     FichaArrastre pad { "AUDIO", juce::Colour (0xff2f7dff) };
     FichaArrastre midi { "MIDI", juce::Colour (0xff8ec9ff) };
+    FichaArrastre loop { "LOOP", juce::Colour (0xff9a6bff) };
 };
