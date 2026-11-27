@@ -28,7 +28,7 @@ DrumCloneEditor::DrumCloneEditor (DrumCloneProcessor& p)
     setResizeLimits (980, 640, 2400, 1600);
     setSize (1280, 820);
 
-    mensaje = "Encendiendo el motor de DrumClone...";
+    mensaje = "Encendiendo el motor de OVNI Drum Extractor...";
     startTimer (700);
     timerCallback();
 }

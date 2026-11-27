@@ -19,9 +19,9 @@ else()
 endif()
 
 juce_add_plugin(DrumClone
-    COMPANY_NAME                "Senor Diaz"
-    PRODUCT_NAME                "DrumClone"
-    PLUGIN_MANUFACTURER_CODE    Sdiz
+    COMPANY_NAME                "OVNI Audio"
+    PRODUCT_NAME                "OVNI Drum Extractor"
+    PLUGIN_MANUFACTURER_CODE    Ovni
     PLUGIN_CODE                 Dclo
     IS_SYNTH                    TRUE
     NEEDS_MIDI_INPUT            TRUE

@@ -1,4 +1,4 @@
-# DrumClone VST3 (prueba híbrida)
+# OVNI Drum Extractor (VST3 / AU)
 
 Plugin VST3 para FL Studio. La ventana es la misma interfaz de DrumClone y la IA
 la sigue haciendo el motor en Python (carpeta Drumclone del escritorio).
@@ -7,4 +7,4 @@ la sigue haciendo el motor en Python (carpeta Drumclone del escritorio).
 - Los golpes suenan completos aunque la nota en el Piano Roll sea corta (one-shot).
 
 GitHub compila el plugin solo cada vez que subes cambios: pestaña **Actions** →
-último run → **Artifacts** → `DrumClone-VST3`.
+último run → **Artifacts** → `OVNI-Drum-Extractor-Windows` o `OVNI-Drum-Extractor-Mac`.
