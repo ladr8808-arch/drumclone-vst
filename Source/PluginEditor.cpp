@@ -22,6 +22,7 @@ DrumCloneEditor::DrumCloneEditor (DrumCloneProcessor& p)
 {
     web = std::make_unique<juce::WebBrowserComponent> (opcionesWeb());
     addChildComponent (*web);
+    addAndMakeVisible (barra);
 
     setResizable (true, true);
     setResizeLimits (980, 640, 2400, 1600);
@@ -71,7 +72,7 @@ void DrumCloneEditor::paint (juce::Graphics& g)
     if (cargado)
         return;
 
-    auto r = getLocalBounds().reduced (40);
+    auto r = getLocalBounds().withTrimmedBottom (48).reduced (40);
     g.setColour (juce::Colour (0xff7cff6b));
     g.setFont (juce::FontOptions (26.0f, juce::Font::bold));
     g.drawText ("DRUMCLONE", r.removeFromTop (60), juce::Justification::centred);
@@ -89,5 +90,7 @@ void DrumCloneEditor::paint (juce::Graphics& g)
 
 void DrumCloneEditor::resized()
 {
-    web->setBounds (getLocalBounds());
+    auto r = getLocalBounds();
+    barra.setBounds (r.removeFromBottom (48));
+    web->setBounds (r);
 }

@@ -2,6 +2,7 @@
 
 #include <juce_gui_extra/juce_gui_extra.h>
 #include "PluginProcessor.h"
+#include "Arrastre.h"
 
 class DrumCloneEditor : public juce::AudioProcessorEditor,
                         private juce::Timer
@@ -18,6 +19,7 @@ private:
 
     DrumCloneProcessor& proc;
     std::unique_ptr<juce::WebBrowserComponent> web;
+    BarraArrastre barra { DrumCloneProcessor::carpetaDatos() };
     juce::String mensaje;
     bool cargado = false;
     int intentos = 0;
