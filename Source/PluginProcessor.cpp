@@ -94,13 +94,20 @@ void OvniProcessor::recargarPads()
             if (lector == nullptr)
                 continue;
 
-            juce::BigInteger notas;
-            notas.setBit (nota);
-            nuevos.add (new juce::SamplerSound (p.getProperty ("nombre", "pad").toString(),
-                                                *lector, notas, nota,
-                                                0.0,   // attack (ya viene en el wav)
-                                                0.005, // release
-                                                12.0)); // max segundos
+            // banco A: el pad suena en todas las octavas (sin cambiar el tono: cada octava es su propia nota raíz)
+            const bool todas = (bool) p.getProperty ("todas", false);
+            for (int n = 0; n < 128; ++n)
+            {
+                if (todas ? (n % 12 != pad % 12) : (n != nota))
+                    continue;
+                juce::BigInteger notas;
+                notas.setBit (n);
+                nuevos.add (new juce::SamplerSound (p.getProperty ("nombre", "pad").toString(),
+                                                    *lector, notas, n,
+                                                    0.0,   // attack (ya viene en el wav)
+                                                    0.005, // release
+                                                    12.0)); // max segundos
+            }
         }
     }
 

@@ -1,26 +1,58 @@
 #include "PluginEditor.h"
 
-static juce::WebBrowserComponent::Options opcionesWeb()
+// arrastrar un pad desde la ventana al DAW: la página llama a "arrastrarPad" (índice, nombre)
+// y el plugin arrastra el WAV ya renderizado del pad con su nombre.
+static void arrastrarPad (const juce::Array<juce::var>& args, juce::Component* desde)
+{
+    if (args.size() < 1 || desde == nullptr)
+        return;
+    const int pad = (int) args[0];
+    auto nombre = juce::File::createLegalFileName (args.size() > 1 ? args[1].toString() : juce::String ("Pad"));
+    if (nombre.isEmpty())
+        nombre = "Pad";
+    auto datos = OvniProcessor::carpetaDatos();
+    auto origen = datos.getChildFile ("pads").getChildFile (juce::String::formatted ("pad_%02d.wav", pad));
+    if (! origen.existsAsFile())
+        return;
+    auto carpeta = datos.getChildFile ("arrastre_pads");
+    carpeta.createDirectory();
+    auto destino = carpeta.getChildFile (nombre + ".wav");
+    destino.deleteFile();
+    if (! origen.copyFileTo (destino))
+        return;
+    juce::DragAndDropContainer::performExternalDragDropOfFiles ({ destino.getFullPathName() }, false, desde);
+}
+
+static juce::WebBrowserComponent::Options opcionesWeb (juce::Component* editor)
 {
     using O = juce::WebBrowserComponent::Options;
     auto datos = OvniProcessor::carpetaDatos().getChildFile ("webview");
     datos.createDirectory();
+    auto nativo = [editor] (const juce::Array<juce::var>& args, juce::WebBrowserComponent::NativeFunctionCompletion listo)
+    {
+        arrastrarPad (args, editor);
+        listo ({});
+    };
 
    #if JUCE_WINDOWS
     return O{}
         .withBackend (O::Backend::webview2)
         .withWinWebView2Options (O::WinWebView2{}.withUserDataFolder (datos))
+        .withNativeIntegrationEnabled()
+        .withNativeFunction ("arrastrarPad", nativo)
         .withKeepPageLoadedWhenBrowserIsHidden();
    #else
     juce::ignoreUnused (datos);
-    return O{}.withKeepPageLoadedWhenBrowserIsHidden();
+    return O{}.withNativeIntegrationEnabled()
+              .withNativeFunction ("arrastrarPad", nativo)
+              .withKeepPageLoadedWhenBrowserIsHidden();
    #endif
 }
 
 OvniEditor::OvniEditor (OvniProcessor& p)
     : AudioProcessorEditor (&p), proc (p)
 {
-    web = std::make_unique<juce::WebBrowserComponent> (opcionesWeb());
+    web = std::make_unique<juce::WebBrowserComponent> (opcionesWeb (this));
     addChildComponent (*web);
     addAndMakeVisible (barra);
 
