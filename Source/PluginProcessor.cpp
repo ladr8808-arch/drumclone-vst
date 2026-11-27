@@ -1,7 +1,7 @@
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
 
-DrumCloneProcessor::DrumCloneProcessor()
+OvniProcessor::OvniProcessor()
     : AudioProcessor (BusesProperties().withOutput ("Output", juce::AudioChannelSet::stereo(), true))
 {
     formatos.registerBasicFormats();
@@ -14,36 +14,36 @@ DrumCloneProcessor::DrumCloneProcessor()
     startTimer (600);
 }
 
-DrumCloneProcessor::~DrumCloneProcessor()
+OvniProcessor::~OvniProcessor()
 {
     stopTimer();
 }
 
-juce::File DrumCloneProcessor::carpetaDatos()
+juce::File OvniProcessor::carpetaDatos()
 {
    #if JUCE_MAC
-    // ~/Library/Application Support/DrumClone (igual que el motor en Python)
+    // ~/Library/Application Support/OVNI Drum Extractor (igual que el motor en Python)
     return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-               .getChildFile ("Application Support").getChildFile ("DrumClone");
+               .getChildFile ("Application Support").getChildFile ("OVNI Drum Extractor");
    #else
-    // %APPDATA%\DrumClone
+    // %APPDATA%\OVNI Drum Extractor
     return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-               .getChildFile ("DrumClone");
+               .getChildFile ("OVNI Drum Extractor");
    #endif
 }
 
-bool DrumCloneProcessor::motorEncendido()
+bool OvniProcessor::motorEncendido()
 {
     juce::StreamingSocket s;
     return s.connect ("127.0.0.1", 8765, 250);
 }
 
-void DrumCloneProcessor::encenderMotor()
+void OvniProcessor::encenderMotor()
 {
     if (motorEncendido())
         return;
 
-    // DrumClone.bat guarda aqui la carpeta del motor la primera vez que se abre
+    // el lanzador guarda aqui la carpeta del motor la primera vez que se abre
     auto ruta = carpetaDatos().getChildFile ("ruta.txt").loadFileAsString().trim();
     juce::File dir (ruta);
    #if JUCE_WINDOWS
@@ -51,29 +51,29 @@ void DrumCloneProcessor::encenderMotor()
    #else
     auto python = dir.getChildFile ("venv").getChildFile ("bin").getChildFile ("python");
    #endif
-    auto script = dir.getChildFile ("servidor.py");
+    auto script = dir.getChildFile ("ovni_servidor.py");
 
     if (ruta.isEmpty() || ! python.existsAsFile() || ! script.existsAsFile())
     {
-        estadoTexto = "No encuentro el motor. Abre DrumClone (.bat en Windows / .command en Mac) una vez y vuelve a cargar el plugin.";
+        estadoTexto = "No encuentro el motor. Abre OVNI Drum Extractor (.bat en Windows / .command en Mac) una vez y vuelve a cargar el plugin.";
         return;
     }
 
     juce::StringArray cmd { python.getFullPathName(), script.getFullPathName(), "--sin-navegador" };
     if (motor.start (cmd, 0))
-        estadoTexto = "Encendiendo el motor de DrumClone...";
+        estadoTexto = "Encendiendo el motor de OVNI Drum Extractor...";
     else
         estadoTexto = "No pude encender el motor.";
 }
 
-void DrumCloneProcessor::timerCallback()
+void OvniProcessor::timerCallback()
 {
     auto version = carpetaDatos().getChildFile ("pads").getChildFile ("version.txt");
     if (version.existsAsFile() && version.getLastModificationTime() != ultimaVersion)
         recargarPads();
 }
 
-void DrumCloneProcessor::recargarPads()
+void OvniProcessor::recargarPads()
 {
     auto carpeta = carpetaDatos().getChildFile ("pads");
     auto version = carpeta.getChildFile ("version.txt");
@@ -111,17 +111,17 @@ void DrumCloneProcessor::recargarPads()
     numPads = n;
 }
 
-void DrumCloneProcessor::prepareToPlay (double sampleRate, int)
+void OvniProcessor::prepareToPlay (double sampleRate, int)
 {
     synth.setCurrentPlaybackSampleRate (sampleRate);
 }
 
-bool DrumCloneProcessor::isBusesLayoutSupported (const BusesLayout& layouts) const
+bool OvniProcessor::isBusesLayoutSupported (const BusesLayout& layouts) const
 {
     return layouts.getMainOutputChannelSet() == juce::AudioChannelSet::stereo();
 }
 
-void DrumCloneProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
+void OvniProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
 {
     juce::ScopedNoDenormals noDenormals;
     buffer.clear();
@@ -138,12 +138,12 @@ void DrumCloneProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
     synth.renderNextBlock (buffer, soloNotasOn, 0, buffer.getNumSamples());
 }
 
-juce::AudioProcessorEditor* DrumCloneProcessor::createEditor()
+juce::AudioProcessorEditor* OvniProcessor::createEditor()
 {
-    return new DrumCloneEditor (*this);
+    return new OvniEditor (*this);
 }
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
-    return new DrumCloneProcessor();
+    return new OvniProcessor();
 }

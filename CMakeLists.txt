@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "")
-project(DrumCloneVST VERSION 0.1.0)
+project(OvniDrumExtractor VERSION 0.1.0)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
@@ -18,11 +18,11 @@ else()
     set(FORMATOS VST3)
 endif()
 
-juce_add_plugin(DrumClone
+juce_add_plugin(OvniDrumExtractor
     COMPANY_NAME                "OVNI Audio"
     PRODUCT_NAME                "OVNI Drum Extractor"
     PLUGIN_MANUFACTURER_CODE    Ovni
-    PLUGIN_CODE                 Dclo
+    PLUGIN_CODE                 Oxde
     IS_SYNTH                    TRUE
     NEEDS_MIDI_INPUT            TRUE
     NEEDS_MIDI_OUTPUT           FALSE
@@ -33,18 +33,18 @@ juce_add_plugin(DrumClone
     VST3_CATEGORIES             Instrument Sampler Drum
     FORMATS                     ${FORMATOS})
 
-target_sources(DrumClone PRIVATE
+target_sources(OvniDrumExtractor PRIVATE
     Source/PluginProcessor.cpp
     Source/PluginEditor.cpp)
 
-target_compile_definitions(DrumClone PUBLIC
+target_compile_definitions(OvniDrumExtractor PUBLIC
     JUCE_WEB_BROWSER=1
     JUCE_USE_CURL=0
     JUCE_USE_WIN_WEBVIEW2_WITH_STATIC_LINKING=1
     JUCE_VST3_CAN_REPLACE_VST2=0
     JUCE_DISPLAY_SPLASH_SCREEN=0)
 
-target_link_libraries(DrumClone
+target_link_libraries(OvniDrumExtractor
     PRIVATE
         juce::juce_audio_utils
         juce::juce_audio_formats

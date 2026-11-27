@@ -1,7 +1,7 @@
 # OVNI Drum Extractor (VST3 / AU)
 
-Plugin VST3 para FL Studio. La ventana es la misma interfaz de DrumClone y la IA
-la sigue haciendo el motor en Python (carpeta Drumclone del escritorio).
+Plugin VST3 para FL Studio. La ventana es la misma interfaz de la app y la IA
+la hace el motor en Python (ovni_servidor.py).
 
 - Pad 1 del banco A = nota C3 (36) en FL. Pad 2 = C#3, etc.
 - Los golpes suenan completos aunque la nota en el Piano Roll sea corta (one-shot).

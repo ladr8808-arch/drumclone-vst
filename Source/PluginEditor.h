@@ -4,12 +4,12 @@
 #include "PluginProcessor.h"
 #include "Arrastre.h"
 
-class DrumCloneEditor : public juce::AudioProcessorEditor,
+class OvniEditor : public juce::AudioProcessorEditor,
                         private juce::Timer
 {
 public:
-    explicit DrumCloneEditor (DrumCloneProcessor&);
-    ~DrumCloneEditor() override;
+    explicit OvniEditor (OvniProcessor&);
+    ~OvniEditor() override;
 
     void paint (juce::Graphics&) override;
     void resized() override;
@@ -17,12 +17,12 @@ public:
 private:
     void timerCallback() override;
 
-    DrumCloneProcessor& proc;
+    OvniProcessor& proc;
     std::unique_ptr<juce::WebBrowserComponent> web;
-    BarraArrastre barra { DrumCloneProcessor::carpetaDatos() };
+    BarraArrastre barra { OvniProcessor::carpetaDatos() };
     juce::String mensaje;
     bool cargado = false;
     int intentos = 0;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (DrumCloneEditor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (OvniEditor)
 };

@@ -20,13 +20,13 @@ jobs:
         run: cmake -B build -A x64
 
       - name: Compilar
-        run: cmake --build build --config Release --target DrumClone_VST3 --parallel
+        run: cmake --build build --config Release --target OvniDrumExtractor_VST3 --parallel
 
       - name: Subir el plugin
         uses: actions/upload-artifact@v4
         with:
           name: OVNI-Drum-Extractor-Windows
-          path: build/DrumClone_artefacts/Release/VST3/
+          path: build/OvniDrumExtractor_artefacts/Release/VST3/
 
   mac:
     runs-on: macos-latest
@@ -37,13 +37,13 @@ jobs:
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64
 
       - name: Compilar
-        run: cmake --build build --config Release --target DrumClone_VST3 DrumClone_AU --parallel 4
+        run: cmake --build build --config Release --target OvniDrumExtractor_VST3 OvniDrumExtractor_AU --parallel 4
 
       - name: Firmar (ad-hoc) y empaquetar
         run: |
           mkdir -p dist
-          cp -R build/DrumClone_artefacts/Release/VST3/"OVNI Drum Extractor.vst3" dist/
-          cp -R build/DrumClone_artefacts/Release/AU/"OVNI Drum Extractor.component" dist/
+          cp -R build/OvniDrumExtractor_artefacts/Release/VST3/"OVNI Drum Extractor.vst3" dist/
+          cp -R build/OvniDrumExtractor_artefacts/Release/AU/"OVNI Drum Extractor.component" dist/
           codesign --force --deep -s - "dist/OVNI Drum Extractor.vst3"
           codesign --force --deep -s - "dist/OVNI Drum Extractor.component"
           ditto -c -k --keepParent dist OVNI-Drum-Extractor-Mac.zip

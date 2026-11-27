@@ -25,7 +25,7 @@ public:
     {
         auto r = getLocalBounds().toFloat().reduced (1.0f);
         bool ok = archivo.existsAsFile();
-        g.setColour (juce::Colour (0xff1a1d25));
+        g.setColour (juce::Colour (0xff121822));
         g.fillRoundedRectangle (r, 8.0f);
         g.setColour (ok ? color : juce::Colour (0xff2a2f3b));
         g.drawRoundedRectangle (r, 8.0f, 1.5f);
@@ -34,7 +34,7 @@ public:
         g.setColour (ok ? color : juce::Colour (0xff555b6b));
         g.setFont (juce::FontOptions (13.0f, juce::Font::bold));
         g.drawText (icono, t.removeFromLeft (52), juce::Justification::centredLeft);
-        g.setColour (ok ? juce::Colour (0xffe8eaf0) : juce::Colour (0xff555b6b));
+        g.setColour (ok ? juce::Colour (0xffe6edf7) : juce::Colour (0xff555b6b));
         g.setFont (juce::FontOptions (13.0f));
         g.drawText (ok ? etiqueta : juce::String ("(nada seleccionado)"), t, juce::Justification::centredLeft, true);
     }
@@ -70,8 +70,8 @@ public:
 
     void paint (juce::Graphics& g) override
     {
-        g.fillAll (juce::Colour (0xff0b0c10));
-        g.setColour (juce::Colour (0xff8a90a2));
+        g.fillAll (juce::Colour (0xff06080c));
+        g.setColour (juce::Colour (0xff8c9bb3));
         g.setFont (juce::FontOptions (12.0f));
         g.drawText ("Arrastra a FL:", getLocalBounds().reduced (14, 0).removeFromLeft (110),
                     juce::Justification::centredLeft);
@@ -102,6 +102,6 @@ private:
 
     juce::File datos;
     juce::Time visto;
-    FichaArrastre pad { "AUDIO", juce::Colour (0xffff5a36) };
-    FichaArrastre midi { "MIDI", juce::Colour (0xff7cff6b) };
+    FichaArrastre pad { "AUDIO", juce::Colour (0xff2f7dff) };
+    FichaArrastre midi { "MIDI", juce::Colour (0xff8ec9ff) };
 };

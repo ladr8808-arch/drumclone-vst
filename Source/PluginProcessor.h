@@ -2,16 +2,16 @@
 
 #include <juce_audio_utils/juce_audio_utils.h>
 
-// DrumClone VST3 (prueba hibrida)
+// OVNI Drum Extractor (VST3 / AU)
 // - La ventana es la misma interfaz web del motor en Python (localhost:8765).
-// - El motor deja los pads renderizados en %APPDATA%\DrumClone\pads\
+// - El motor deja los pads renderizados en %APPDATA%\OVNI Drum Extractor\pads\
 // - Este plugin los carga en un sampler: pad 1 = nota 36 (C3 en FL), pad 2 = 37...
-class DrumCloneProcessor : public juce::AudioProcessor,
+class OvniProcessor : public juce::AudioProcessor,
                            private juce::Timer
 {
 public:
-    DrumCloneProcessor();
-    ~DrumCloneProcessor() override;
+    OvniProcessor();
+    ~OvniProcessor() override;
 
     void prepareToPlay (double sampleRate, int samplesPerBlock) override;
     void releaseResources() override {}
@@ -21,7 +21,7 @@ public:
     juce::AudioProcessorEditor* createEditor() override;
     bool hasEditor() const override { return true; }
 
-    const juce::String getName() const override { return "DrumClone"; }
+    const juce::String getName() const override { return "OVNI Drum Extractor"; }
     bool acceptsMidi() const override { return true; }
     bool producesMidi() const override { return false; }
     bool isMidiEffect() const override { return false; }
@@ -54,5 +54,5 @@ private:
     std::atomic<int> numPads { 0 };
     juce::String estadoTexto;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (DrumCloneProcessor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (OvniProcessor)
 };
