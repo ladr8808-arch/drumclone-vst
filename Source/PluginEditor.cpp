@@ -6,10 +6,15 @@ static juce::WebBrowserComponent::Options opcionesWeb()
     auto datos = DrumCloneProcessor::carpetaDatos().getChildFile ("webview");
     datos.createDirectory();
 
+   #if JUCE_WINDOWS
     return O{}
         .withBackend (O::Backend::webview2)
         .withWinWebView2Options (O::WinWebView2{}.withUserDataFolder (datos))
         .withKeepPageLoadedWhenBrowserIsHidden();
+   #else
+    juce::ignoreUnused (datos);
+    return O{}.withKeepPageLoadedWhenBrowserIsHidden();
+   #endif
 }
 
 DrumCloneEditor::DrumCloneEditor (DrumCloneProcessor& p)
@@ -55,7 +60,7 @@ void DrumCloneEditor::timerCallback()
         mensaje = proc.estado();
 
     if (intentos > 60)
-        mensaje = "El motor no responde. Abre DrumClone.bat (en la carpeta Drumclone del escritorio) "
+        mensaje = "El motor no responde. Abre DrumClone (.bat / .command, en la carpeta Drumclone del escritorio) "
                   "y luego cierra y abre esta ventana del plugin.";
     repaint();
 }

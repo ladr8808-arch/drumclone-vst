@@ -27,3 +27,29 @@ jobs:
         with:
           name: DrumClone-VST3
           path: build/DrumClone_artefacts/Release/VST3/
+
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64
+
+      - name: Compilar
+        run: cmake --build build --config Release --target DrumClone_VST3 DrumClone_AU --parallel 4
+
+      - name: Firmar (ad-hoc) y empaquetar
+        run: |
+          mkdir -p dist
+          cp -R build/DrumClone_artefacts/Release/VST3/DrumClone.vst3 dist/
+          cp -R build/DrumClone_artefacts/Release/AU/DrumClone.component dist/
+          codesign --force --deep -s - dist/DrumClone.vst3
+          codesign --force --deep -s - dist/DrumClone.component
+          ditto -c -k --keepParent dist DrumClone-Mac.zip
+
+      - name: Subir el plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: DrumClone-Mac
+          path: DrumClone-Mac.zip

@@ -21,8 +21,15 @@ DrumCloneProcessor::~DrumCloneProcessor()
 
 juce::File DrumCloneProcessor::carpetaDatos()
 {
+   #if JUCE_MAC
+    // ~/Library/Application Support/DrumClone (igual que el motor en Python)
+    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
+               .getChildFile ("Application Support").getChildFile ("DrumClone");
+   #else
+    // %APPDATA%\DrumClone
     return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
                .getChildFile ("DrumClone");
+   #endif
 }
 
 bool DrumCloneProcessor::motorEncendido()
@@ -39,12 +46,16 @@ void DrumCloneProcessor::encenderMotor()
     // DrumClone.bat guarda aqui la carpeta del motor la primera vez que se abre
     auto ruta = carpetaDatos().getChildFile ("ruta.txt").loadFileAsString().trim();
     juce::File dir (ruta);
+   #if JUCE_WINDOWS
     auto python = dir.getChildFile ("venv").getChildFile ("Scripts").getChildFile ("pythonw.exe");
+   #else
+    auto python = dir.getChildFile ("venv").getChildFile ("bin").getChildFile ("python");
+   #endif
     auto script = dir.getChildFile ("servidor.py");
 
     if (ruta.isEmpty() || ! python.existsAsFile() || ! script.existsAsFile())
     {
-        estadoTexto = "No encuentro el motor. Abre DrumClone.bat una vez y vuelve a cargar el plugin.";
+        estadoTexto = "No encuentro el motor. Abre DrumClone (.bat en Windows / .command en Mac) una vez y vuelve a cargar el plugin.";
         return;
     }
 

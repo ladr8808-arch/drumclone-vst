@@ -1,4 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
+set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "")
 project(DrumCloneVST VERSION 0.1.0)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -10,6 +11,12 @@ FetchContent_Declare(JUCE
     GIT_TAG        8.0.4
     GIT_SHALLOW    ON)
 FetchContent_MakeAvailable(JUCE)
+
+if(APPLE)
+    set(FORMATOS VST3 AU)
+else()
+    set(FORMATOS VST3)
+endif()
 
 juce_add_plugin(DrumClone
     COMPANY_NAME                "Senor Diaz"
@@ -24,7 +31,7 @@ juce_add_plugin(DrumClone
     NEEDS_WEBVIEW2              TRUE
     COPY_PLUGIN_AFTER_BUILD     FALSE
     VST3_CATEGORIES             Instrument Sampler Drum
-    FORMATS                     VST3)
+    FORMATS                     ${FORMATOS})
 
 target_sources(DrumClone PRIVATE
     Source/PluginProcessor.cpp
