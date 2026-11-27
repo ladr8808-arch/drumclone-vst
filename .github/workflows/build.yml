@@ -29,12 +29,12 @@ jobs:
           path: build/OvniDrumExtractor_artefacts/Release/VST3/
 
   mac:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
 
       - name: Configurar
-        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64"
 
       - name: Compilar
         run: cmake --build build --config Release --target OvniDrumExtractor_VST3 OvniDrumExtractor_AU --parallel 4
